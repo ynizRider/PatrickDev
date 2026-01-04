@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ma PWA Offline</title>
+
+<!-- Lien vers le manifest -->
+<link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+
+<h1>📱 PWA OFFLINE</h1>
+<p id="status">En ligne...</p>
+
+<button onclick="saveData()">Sauvegarder données</button>
+<p id="data"></p>
+
+<script>
+/* Enregistrement du Service Worker */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(() => console.log("Service Worker enregistré"));
+}
+
+/* Exemple LocalStorage */
+function saveData() {
+  localStorage.setItem("message", "Bonjour Offline ❤️");
+  document.getElementById("data").innerText =
+    localStorage.getItem("message");
+}
+
+/* Statut réseau */
+function updateStatus() {
+  document.getElementById("status").innerText =
+    navigator.onLine ? "🟢 En ligne" : "🔴 Hors ligne";
+}
+window.addEventListener("online", updateStatus);
+window.addEventListener("offline", updateStatus);
+updateStatus();
+</script>
+
+</body>
+</html>
